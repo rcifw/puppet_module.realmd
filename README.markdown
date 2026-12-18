@@ -148,6 +148,8 @@ Default values are in data/common.yaml.
 * `sssd_package_name`: String. The name of the main SSSD package.
 * `sssd_service_name`: String. The name of the SSSD service.
 * `sssd_config_file`: String. The absolute path of the SSSD configuration file.
+* `sssd_config_file_group`: String. Group owner of the SSSD configuration file. Defaults to `sssd` on EL10 and later, where SSSD runs as the unprivileged `sssd` user, and `root` everywhere else.
+* `sssd_config_file_mode`: String. Mode of the SSSD configuration file. Defaults to `0640` on EL10 and later, and `0600` everywhere else.
 * `sssd_config`: Hash. A hash of configuration options structured in an ini-style format.
 * `manage_sssd_config`: Boolean. Enable or disable management of the SSSD configuration file.
 * `manage_sssd_service`: Boolean. Enable or disable management of the SSSD service.

@@ -36,6 +36,42 @@ describe 'realmd' do
             })
           end
 
+          context 'on EL10, where sssd runs as the unprivileged sssd user' do
+            let(:facts) do
+              facts.merge(
+                :os => facts[:os].merge(
+                  'family'  => 'RedHat',
+                  'release' => { 'major' => '10', 'minor' => '0', 'full' => '10.0' },
+                ),
+              )
+            end
+
+            it do
+              should contain_file('/etc/sssd/sssd.conf').with({
+                :owner => 'root',
+                :group => 'sssd',
+                :mode  => '0640'
+              })
+            end
+          end
+
+          context 'with sssd_config_file_group and sssd_config_file_mode set' do
+            let(:params) do
+              super().merge(
+                :sssd_config_file_group => 'wheel',
+                :sssd_config_file_mode  => '0660',
+              )
+            end
+
+            it do
+              should contain_file('/etc/sssd/sssd.conf').with({
+                :owner => 'root',
+                :group => 'wheel',
+                :mode  => '0660'
+              })
+            end
+          end
+
           it { should contain_file('/etc/sssd/sssd.conf').that_notifies('Service[sssd]') }
           it { should contain_file('/etc/sssd/sssd.conf').that_notifies('Exec[force_config_cache_rebuild]') }
 	        it { should contain_file('/etc/sssd/sssd.conf').with_content(/services = nss,pam/) }

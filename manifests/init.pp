@@ -26,6 +26,8 @@ class realmd (
   String $sssd_service_ensure,
   Stdlib::Absolutepath $sssd_config_file,
   Stdlib::Absolutepath $sssd_config_cache_file,
+  Optional[String] $sssd_config_file_group = undef,
+  Optional[String] $sssd_config_file_mode = undef,
   Hash $sssd_config,
   Boolean $manage_sssd_config,
   Boolean $manage_sssd_service,
